@@ -39,7 +39,7 @@ public sealed class Day02 : TestableDay
         totalDistance += _input.Count(c => c == 'g') * 6;
         totalDistance += _input.Count(c => c == 'y') * 6;
         totalDistance += _input.Count(c => c == 'o') * 6;
-        totalDistance -= 5; // Assumes all letters present
+        totalDistance -= 5; // Assumes at least one 'o' present
         return new ValueTask<string>(totalDistance.ToString());
     }
 }
