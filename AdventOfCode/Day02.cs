@@ -3,7 +3,7 @@ namespace AdventOfCode;
 public sealed class Day02 : TestableDay
 {
     private readonly string _input;
-    private readonly Dictionary<char, int> _colorToId = new Dictionary<char, int>
+    private readonly Dictionary<char, int> _colorToId = new()
     {
         ['r'] = 0,
         ['o'] = 1,
@@ -30,16 +30,5 @@ public sealed class Day02 : TestableDay
         return new ValueTask<string>(totalDistance.ToString());
     }
 
-    public override ValueTask<string> Solve_2()
-    {
-        int totalDistance = 0;
-        totalDistance += _input.Count(c => c == 'r') * 6;
-        totalDistance += _input.Count(c => c == 'v') * 6;
-        totalDistance += _input.Count(c => c == 'b') * 6;
-        totalDistance += _input.Count(c => c == 'g') * 6;
-        totalDistance += _input.Count(c => c == 'y') * 6;
-        totalDistance += _input.Count(c => c == 'o') * 6;
-        totalDistance -= 5; // Assumes at least one 'o' present
-        return new ValueTask<string>(totalDistance.ToString());
-    }
+    public override ValueTask<string> Solve_2() => new ((_input.Length * 6 - 5).ToString());
 }
